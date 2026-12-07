@@ -3,6 +3,7 @@ import { Geist, Newsreader } from "next/font/google";
 import "./globals.css";
 import { AppProvider } from "@/lib/app-context";
 import Shell from "@/components/Shell";
+import BackendGate from "@/components/BackendGate";
 import { ChatProvider } from "@/lib/chat-context";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -17,9 +18,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${geistSans.variable} ${newsreader.variable} h-full antialiased`}>
       <body className="min-h-full">
-        <AppProvider>
-          <ChatProvider><Shell>{children}</Shell></ChatProvider>
-        </AppProvider>
+        <BackendGate>
+          <AppProvider>
+            <ChatProvider><Shell>{children}</Shell></ChatProvider>
+          </AppProvider>
+        </BackendGate>
       </body>
     </html>
   );
